@@ -14,6 +14,12 @@ cask "slouch-ghost" do
 
   app "Slouch Ghost.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-cr", "#{appdir}/Slouch Ghost.app"],
+                   sudo: false
+  end
+
   zap trash: [
     "~/Library/Application Support/com.benliu.slouch-ghost",
     "~/Library/Preferences/com.benliu.slouch-ghost.plist",
